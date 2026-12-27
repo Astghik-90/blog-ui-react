@@ -1,6 +1,6 @@
-import { Outlet } from 'react-router-dom';
+import { Outlet } from "react-router-dom";
 
-import PostsNavigation from '../components/PostsNavigation';
+import PostsNavigation from "../components/PostsNavigation";
 
 function PostsRootLayout() {
   return (

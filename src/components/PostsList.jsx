@@ -1,4 +1,4 @@
-import PostItem from './PostItem';
+import PostItem from "./PostItem";
 
 export default function PostsList({ posts }) {
   if (!posts || posts.length === 0) {

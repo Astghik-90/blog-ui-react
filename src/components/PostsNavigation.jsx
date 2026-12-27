@@ -1,5 +1,4 @@
-import { NavLink } from 'react-router-dom';
-
+import { NavLink } from "react-router-dom";
 
 function PostsNavigation() {
   return (
@@ -10,7 +9,7 @@ function PostsNavigation() {
             <NavLink
               to="/posts"
               className={({ isActive }) =>
-                isActive ? 'text-blue-600' : 'text-gray-600'
+                isActive ? "text-blue-600" : "text-gray-600"
               }
               end
             >
@@ -21,7 +20,7 @@ function PostsNavigation() {
             <NavLink
               to="/posts/new"
               className={({ isActive }) =>
-                isActive ? 'text-blue-600' : 'text-gray-600'
+                isActive ? "text-blue-600" : "text-gray-600"
               }
             >
               New Post
