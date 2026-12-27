@@ -10,6 +10,8 @@ import { tokenLoader } from "./utils/auth";
 import PostsPage from "./pages/PostsPage";
 import NewPostPage from "./pages/NewPostPage";
 import EditPostPage from "./pages/EditPostPage";
+import ProfilePage from "./pages/ProfilePage";
+import AdminPage from "./pages/AdminPage";
 
 const router = createBrowserRouter([
   {
@@ -19,7 +21,10 @@ const router = createBrowserRouter([
     loader: tokenLoader,
     id: "root",
     children: [
-      { index: true, element: <HomePage /> },
+      {
+        index: true,
+        element: <HomePage />,
+      },
       {
         path: "register",
         element: <SignupPage />,
@@ -33,6 +38,14 @@ const router = createBrowserRouter([
       {
         path: "logout",
         action: logoutAction,
+      },
+      {
+        path: "profile",
+        element: <ProfilePage />,
+      },
+      {
+        path: "admin",
+        element: <AdminPage />,
       },
       {
         path: "posts",
@@ -50,4 +63,5 @@ const router = createBrowserRouter([
 function App() {
   return <RouterProvider router={router} />;
 }
+
 export default App;

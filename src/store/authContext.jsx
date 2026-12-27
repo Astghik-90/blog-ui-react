@@ -1,21 +1,33 @@
-import { createContext, useContext, useMemo } from "react";
-import { jwtDecode } from "jwt-decode";
-import { getToken } from "../utils/auth";
+import { createContext, useContext } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { fetchCurrentUser } from "../services/usersApi";
 
 const AuthContext = createContext(null);
 
-export function AuthProvider({ children }) {
-  const token = getToken();
+export function AuthProvider({ children, token }) {
+  const hasToken = !!token && token !== "EXPIRED";
 
-  const decodedToken = useMemo(() => {
-    if (!token) return null;
-    return jwtDecode(token);
-  }, [token]);
+  const {
+    data: user,
+    isLoading,
+    error,
+  } = useQuery({
+    queryKey: ["currentUser"],
+    queryFn: fetchCurrentUser,
+    enabled: hasToken,
+    staleTime: 5 * 60 * 1000,
+    retry: false,
+  });
+
+  const currentUser = hasToken ? user : null;
 
   const value = {
-    isAdmin: decodedToken?.role === 1,
-    userId: decodedToken?.sub,
-    isAuthenticated: !!token,
+    user: currentUser,
+    userId: currentUser?.id,
+    isAdmin: currentUser?.role === 1,
+    isAuthenticated: !!currentUser,
+    isLoading,
+    error,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

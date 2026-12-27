@@ -2,6 +2,7 @@ import { Outlet, useLoaderData, useSubmit } from "react-router-dom";
 import TopNav from "../components/TopNav";
 import { useEffect } from "react";
 import { getTokenDuration } from "../utils/auth";
+import { AuthProvider } from "../store/authContext";
 
 function RootLayout() {
   const token = useLoaderData();
@@ -32,10 +33,10 @@ function RootLayout() {
   }, [token, submit]);
 
   return (
-    <>
+    <AuthProvider token={token}>
       <TopNav />
       <Outlet />
-    </>
+    </AuthProvider>
   );
 }
 
