@@ -4,7 +4,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { usePostQuery } from "../hooks/usePostsQuery";
 
 import PostForm from "../components/PostForm";
-import { updatePost, fetchPost } from "../services/postsApi";
+import { updatePost } from "../services/postsApi";
 
 export default function EditPostPage() {
   const navigate = useNavigate();

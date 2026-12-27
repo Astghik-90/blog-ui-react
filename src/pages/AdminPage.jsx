@@ -2,7 +2,6 @@ import { Navigate } from "react-router-dom";
 import { useUsersQuery } from "../hooks/useUsersQuery";
 
 import { useAuth } from "../store/authContext";
-import { fetchUsers } from "../services/usersApi";
 
 function AdminPage() {
   const {
