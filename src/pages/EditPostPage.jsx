@@ -1,6 +1,7 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 import { queryClient } from "../queryClient";
 import { useNavigate, useParams } from "react-router-dom";
+import { usePostQuery } from "../hooks/usePostsQuery";
 
 import PostForm from "../components/PostForm";
 import { updatePost, fetchPost } from "../services/postsApi";
@@ -15,11 +16,7 @@ export default function EditPostPage() {
     isLoading,
     isError: isFetchError,
     error: fetchError,
-  } = useQuery({
-    queryKey: ["post", postId],
-    queryFn: () => fetchPost(postId),
-    enabled: !!postId,
-  });
+  } = usePostQuery(postId);
 
   const { mutate, isPending, isError, error } = useMutation({
     mutationFn: ({ id, postData }) => updatePost(id, postData),

@@ -1,23 +1,12 @@
 import { createContext, useContext } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { fetchCurrentUser } from "../services/usersApi";
+import { useCurrentUserQuery } from "../hooks/useUsersQuery";
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children, token }) {
   const hasToken = !!token && token !== "EXPIRED";
 
-  const {
-    data: user,
-    isLoading,
-    error,
-  } = useQuery({
-    queryKey: ["currentUser"],
-    queryFn: fetchCurrentUser,
-    enabled: hasToken,
-    staleTime: 5 * 60 * 1000,
-    retry: false,
-  });
+  const { data: user, isLoading, error } = useCurrentUserQuery(hasToken);
 
   const currentUser = hasToken ? user : null;
 

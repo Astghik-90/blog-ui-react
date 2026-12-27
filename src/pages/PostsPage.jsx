@@ -1,21 +1,8 @@
-import { useQuery } from "@tanstack/react-query";
-import { useRouteLoaderData } from "react-router-dom";
-
-import { fetchPosts } from "../services/postsApi";
-
+import { usePostsQuery } from "../hooks/usePostsQuery";
 import PostsList from "../components/PostsList";
 
 export default function PostsPage() {
-  const token = useRouteLoaderData("root");
-  const {
-    data: posts,
-    isLoading,
-    isError,
-    error,
-  } = useQuery({
-    queryKey: ["posts"],
-    queryFn: () => fetchPosts(),
-  });
+  const { data: posts, isLoading, isError, error } = usePostsQuery();
 
   if (isLoading) {
     return <div className="max-w-md mx-auto p-6">Loading...</div>;

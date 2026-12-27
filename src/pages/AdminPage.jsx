@@ -1,5 +1,5 @@
 import { Navigate } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
+import { useUsersQuery } from "../hooks/useUsersQuery";
 
 import { useAuth } from "../store/authContext";
 import { fetchUsers } from "../services/usersApi";
@@ -14,16 +14,11 @@ function AdminPage() {
   } = useAuth();
 
   const {
-    data: users,
+    data: users = [],
     isLoading,
     isError,
     error,
-  } = useQuery({
-    queryKey: ["users", userId],
-    queryFn: fetchUsers,
-    enabled: isAuthenticated && isAdmin,
-    retry: false,
-  });
+  } = useUsersQuery(userId, isAdmin);
 
   if (authLoading || isLoading) {
     return <p className="p-6">Loading...</p>;
